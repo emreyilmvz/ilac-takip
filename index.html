@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İlaç Takip Sistemi</title>
+    <meta name="description" content="Günlük ilaç takip uygulaması - İlaçlarınızı zamanında alın, takvimden takip edin.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                    </svg>
+                    <h1>İlaç Takip</h1>
+                </div>
+                <p class="header-subtitle">Sağlığınızı takip edin</p>
+            </div>
+            <div class="header-right">
+                <div class="today-info">
+                    <span class="today-label">Bugün</span>
+                    <span class="today-date" id="todayDate"></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Alerts Banner -->
+        <div class="alerts-container" id="alertsContainer"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Panel: Today's Medications -->
+            <section class="panel today-panel">
+                <div class="panel-header">
+                    <h2>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="panel-icon">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                        Bugünkü İlaçlar
+                    </h2>
+                    <button class="btn btn-primary" id="addMedBtn" aria-label="Yeni ilaç ekle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"/>
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                        Yeni İlaç
+                    </button>
+                </div>
+                <div class="today-meds-list" id="todayMedsList">
+                    <!-- Dynamically populated -->
+                </div>
+                <div class="empty-state" id="emptyState" style="display:none;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="empty-icon">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                        <line x1="12" y1="9" x2="12" y2="13"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                    <p>Henüz ilaç eklenmedi</p>
+                    <span>Yeni İlaç butonuna tıklayarak başlayın</span>
+                </div>
+            </section>
+
+            <!-- Right Panel: Calendar -->
+            <section class="panel calendar-panel">
+                <div class="panel-header">
+                    <h2>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="panel-icon">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        Takvim
+                    </h2>
+                    <div class="calendar-nav">
+                        <button class="btn btn-icon" id="prevMonth" aria-label="Önceki ay">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="15 18 9 12 15 6"/>
+                            </svg>
+                        </button>
+                        <span class="calendar-month-label" id="calendarMonthLabel"></span>
+                        <button class="btn btn-icon" id="nextMonth" aria-label="Sonraki ay">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="9 18 15 12 9 6"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Dynamically populated -->
+                </div>
+                <div class="calendar-legend">
+                    <div class="legend-item">
+                        <span class="legend-dot legend-dot-all"></span> Tamamı alındı
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot legend-dot-partial"></span> Kısmen alındı
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot legend-dot-none"></span> Alınmadı
+                    </div>
+                </div>
+
+                <!-- Day Detail -->
+                <div class="day-detail" id="dayDetail" style="display:none;">
+                    <div class="day-detail-header">
+                        <h3 id="dayDetailTitle"></h3>
+                        <button class="btn btn-icon btn-close-detail" id="closeDayDetail" aria-label="Kapat">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                <line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="day-detail-list" id="dayDetailList"></div>
+                    <p class="day-detail-hint">💡 Doz butonlarına tıklayarak geçmişe dönük işaretleme yapabilirsiniz</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- All Medications Panel -->
+        <section class="panel all-meds-panel">
+            <div class="panel-header">
+                <h2>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="panel-icon">
+                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                        <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+                    </svg>
+                    Tüm İlaçlarım
+                </h2>
+            </div>
+            <div class="all-meds-grid" id="allMedsGrid">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Add/Edit Medication Modal -->
+    <div class="modal-overlay" id="medModal" style="display:none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Yeni İlaç Ekle</h2>
+                <button class="btn btn-icon" id="closeModal" aria-label="Kapat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <form id="medForm">
+                <div class="form-group">
+                    <label for="medName">İlaç Adı</label>
+                    <input type="text" id="medName" placeholder="Örn: Parol, Aspirin..." required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="medDosage">Doz (isteğe bağlı)</label>
+                    <input type="text" id="medDosage" placeholder="Örn: 500mg, 1 tablet..." autocomplete="off">
+                </div>
+                <div class="form-row">
+                    <div class="form-group form-group-half">
+                        <label for="medQuantity">Toplam Adet</label>
+                        <input type="number" id="medQuantity" min="1" placeholder="Örn: 50" autocomplete="off">
+                    </div>
+                    <div class="form-group form-group-half">
+                        <label for="medUnit">Birim</label>
+                        <select id="medUnit">
+                            <option value="tablet">Tablet</option>
+                            <option value="kapsül">Kapsül</option>
+                            <option value="damla">Damla</option>
+                            <option value="ml">ml</option>
+                            <option value="adet">Adet</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="medStartDate">Başlangıç Tarihi</label>
+                    <input type="date" id="medStartDate">
+                    <span class="form-hint">Geçmişe dönük eklemek için tarihi değiştirin</span>
+                </div>
+                <div class="form-group">
+                    <label for="medFrequency">Kullanım Sıklığı</label>
+                    <select id="medFrequency" required>
+                        <option value="">Seçiniz...</option>
+                        <option value="3_daily">Günde 3 kez</option>
+                        <option value="2_daily">Günde 2 kez</option>
+                        <option value="1_daily">Günde 1 kez</option>
+                        <option value="every_other_day">2 günde 1</option>
+                        <option value="2_weekly">Haftada 2 kez</option>
+                        <option value="1_weekly">Haftada 1 kez</option>
+                    </select>
+                </div>
+                <div class="form-group" id="weeklyDaysGroup" style="display:none;">
+                    <label>Hangi Günler?</label>
+                    <div class="weekday-selector">
+                        <label class="weekday-chip"><input type="checkbox" name="weekday" value="1"><span>Pzt</span></label>
+                        <label class="weekday-chip"><input type="checkbox" name="weekday" value="2"><span>Sal</span></label>
+                        <label class="weekday-chip"><input type="checkbox" name="weekday" value="3"><span>Çar</span></label>
+                        <label class="weekday-chip"><input type="checkbox" name="weekday" value="4"><span>Per</span></label>
+                        <label class="weekday-chip"><input type="checkbox" name="weekday" value="5"><span>Cum</span></label>
+                        <label class="weekday-chip"><input type="checkbox" name="weekday" value="6"><span>Cmt</span></label>
+                        <label class="weekday-chip"><input type="checkbox" name="weekday" value="0"><span>Paz</span></label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="medColor">Renk</label>
+                    <div class="color-selector" id="colorSelector">
+                        <button type="button" class="color-dot selected" data-color="#6C5CE7" style="background:#6C5CE7"></button>
+                        <button type="button" class="color-dot" data-color="#00B894" style="background:#00B894"></button>
+                        <button type="button" class="color-dot" data-color="#E17055" style="background:#E17055"></button>
+                        <button type="button" class="color-dot" data-color="#0984E3" style="background:#0984E3"></button>
+                        <button type="button" class="color-dot" data-color="#FDCB6E" style="background:#FDCB6E"></button>
+                        <button type="button" class="color-dot" data-color="#E84393" style="background:#E84393"></button>
+                        <button type="button" class="color-dot" data-color="#00CEC9" style="background:#00CEC9"></button>
+                        <button type="button" class="color-dot" data-color="#A29BFE" style="background:#A29BFE"></button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="medNotes">Notlar (isteğe bağlı)</label>
+                    <textarea id="medNotes" placeholder="Yemekten sonra al, aç karnına..." rows="2"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelModal">İptal</button>
+                    <button type="submit" class="btn btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        Kaydet
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal" style="display:none;">
+        <div class="modal modal-sm">
+            <div class="modal-header">
+                <h2>İlacı Sil</h2>
+            </div>
+            <p class="delete-msg">Bu ilacı ve tüm geçmişini silmek istediğinize emin misiniz?</p>
+            <p class="delete-med-name" id="deleteMedName"></p>
+            <div class="form-actions">
+                <button class="btn btn-secondary" id="cancelDelete">İptal</button>
+                <button class="btn btn-danger" id="confirmDelete">Sil</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
