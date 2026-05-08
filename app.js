@@ -539,5 +539,81 @@
         }
     });
 
+    // --- Toast Notification ---
+    function showToast(msg, type) {
+        const existing = document.querySelector('.toast');
+        if (existing) existing.remove();
+        const t = document.createElement('div');
+        t.className = `toast toast-${type || 'info'}`;
+        t.textContent = msg;
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 3000);
+    }
+
+    // --- Export Data ---
+    $('#exportBtn').addEventListener('click', function () {
+        const data = {
+            version: 1,
+            exportDate: new Date().toISOString(),
+            medications: medications,
+            takenLog: takenLog
+        };
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `ilac-takip-yedek-${dateKey(new Date())}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('✅ Veriler dışa aktarıldı!', 'success');
+    });
+
+    // --- Import Data ---
+    $('#importBtn').addEventListener('click', function () {
+        $('#importFile').click();
+    });
+
+    $('#importFile').addEventListener('change', function (e) {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+            try {
+                const data = JSON.parse(ev.target.result);
+                if (!data.medications || !data.takenLog) {
+                    showToast('❌ Geçersiz dosya formatı!', 'error');
+                    return;
+                }
+
+                // Merge: add meds that don't exist by ID
+                let newMeds = 0, newLogs = 0;
+                data.medications.forEach(importedMed => {
+                    if (!medications.find(m => m.id === importedMed.id)) {
+                        medications.push(importedMed);
+                        newMeds++;
+                    }
+                });
+
+                // Merge taken logs (keep higher count)
+                Object.keys(data.takenLog).forEach(key => {
+                    if (!takenLog[key] || data.takenLog[key] > takenLog[key]) {
+                        takenLog[key] = data.takenLog[key];
+                        newLogs++;
+                    }
+                });
+
+                saveMedications();
+                saveTakenLog();
+                renderAll();
+                showToast(`✅ İçe aktarıldı! ${newMeds} yeni ilaç, ${newLogs} kayıt eklendi.`, 'success');
+            } catch (err) {
+                showToast('❌ Dosya okunamadı!', 'error');
+            }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+    });
+
     renderAll();
 })();
