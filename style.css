@@ -133,6 +133,25 @@ body {
     grid-template-columns: 1fr 1fr;
     gap: 20px;
     margin-bottom: 20px;
+    align-items: stretch;
+}
+
+.main-content > .today-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Equal split: wraps for today meds & all meds */
+.today-section-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.today-section-wrap .panel-header {
+    flex-shrink: 0;
 }
 
 /* ===== Panels ===== */
@@ -198,7 +217,8 @@ body {
 /* ===== Today's Medications ===== */
 .today-meds-list {
     display: flex; flex-direction: column; gap: 10px;
-    max-height: 420px; overflow-y: auto; padding-right: 4px;
+    flex: 1; overflow-y: auto; padding-right: 4px;
+    min-height: 0;
 }
 
 .med-card {
@@ -332,6 +352,18 @@ body {
     font-weight: 700;
 }
 
+.cal-day.selected {
+    background: var(--accent);
+    color: white;
+    font-weight: 700;
+    border-color: var(--accent);
+    box-shadow: 0 0 12px rgba(108, 92, 231, 0.4);
+}
+
+.cal-day.selected .cal-indicator {
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+}
+
 .cal-day .cal-indicator {
     width: 6px; height: 6px; border-radius: 50%;
     position: absolute; bottom: 4px;
@@ -391,9 +423,28 @@ body {
 .day-detail-status.partial { background: var(--warning-bg); color: var(--warning); }
 .day-detail-status.missed { background: var(--danger-bg); color: var(--danger); }
 
+/* ===== All Medications Section (inside left panel) ===== */
+.all-meds-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.all-meds-section .panel-header {
+    margin-bottom: 14px;
+    flex-shrink: 0;
+}
+
 /* ===== All Medications ===== */
 .all-meds-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px;
+    display: flex; flex-direction: column; gap: 10px;
+    flex: 1; overflow-y: auto; padding-right: 4px;
+    min-height: 0;
 }
 
 .all-med-card {

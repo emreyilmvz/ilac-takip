@@ -290,6 +290,11 @@
         const date = new Date(dk + 'T00:00:00');
         const scheduled = medications.filter(m => isMedScheduledForDate(m, dk));
 
+        // Update selected day highlight
+        $$('.cal-day.selected').forEach(el => el.classList.remove('selected'));
+        const selectedDay = $(`.cal-day[data-date="${dk}"]`);
+        if (selectedDay) selectedDay.classList.add('selected');
+
         if (scheduled.length === 0) { dayDetailEl.style.display = 'none'; return; }
 
         dayDetailTitle.textContent = `${date.getDate()} ${MONTHS_TR[date.getMonth()]} ${date.getFullYear()}, ${DAYS_FULL[date.getDay()]}`;

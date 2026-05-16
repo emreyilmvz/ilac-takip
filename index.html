@@ -47,33 +47,51 @@
         <main class="main-content">
             <!-- Left Panel: Today's Medications -->
             <section class="panel today-panel">
-                <div class="panel-header">
-                    <h2>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="panel-icon">
-                            <circle cx="12" cy="12" r="10"/>
-                            <polyline points="12 6 12 12 16 14"/>
+                <div class="today-section-wrap">
+                    <div class="panel-header">
+                        <h2>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="panel-icon">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                            Bugünkü İlaçlar
+                        </h2>
+                        <button class="btn btn-primary" id="addMedBtn" aria-label="Yeni ilaç ekle">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                            Yeni İlaç
+                        </button>
+                    </div>
+                    <div class="today-meds-list" id="todayMedsList">
+                        <!-- Dynamically populated -->
+                    </div>
+                    <div class="empty-state" id="emptyState" style="display:none;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="empty-icon">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                            <line x1="12" y1="9" x2="12" y2="13"/>
+                            <line x1="12" y1="17" x2="12.01" y2="17"/>
                         </svg>
-                        Bugünkü İlaçlar
-                    </h2>
-                    <button class="btn btn-primary" id="addMedBtn" aria-label="Yeni ilaç ekle">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <line x1="12" y1="5" x2="12" y2="19"/>
-                            <line x1="5" y1="12" x2="19" y2="12"/>
-                        </svg>
-                        Yeni İlaç
-                    </button>
+                        <p>Henüz ilaç eklenmedi</p>
+                        <span>Yeni İlaç butonuna tıklayarak başlayın</span>
+                    </div>
                 </div>
-                <div class="today-meds-list" id="todayMedsList">
-                    <!-- Dynamically populated -->
-                </div>
-                <div class="empty-state" id="emptyState" style="display:none;">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="empty-icon">
-                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-                        <line x1="12" y1="9" x2="12" y2="13"/>
-                        <line x1="12" y1="17" x2="12.01" y2="17"/>
-                    </svg>
-                    <p>Henüz ilaç eklenmedi</p>
-                    <span>Yeni İlaç butonuna tıklayarak başlayın</span>
+
+                <!-- All Medications (inside left panel) -->
+                <div class="all-meds-section">
+                    <div class="panel-header">
+                        <h2>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="panel-icon">
+                                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+                            </svg>
+                            Tüm İlaçlarım
+                        </h2>
+                    </div>
+                    <div class="all-meds-grid" id="allMedsGrid">
+                        <!-- Dynamically populated -->
+                    </div>
                 </div>
             </section>
 
@@ -134,22 +152,6 @@
                 </div>
             </section>
         </main>
-
-        <!-- All Medications Panel -->
-        <section class="panel all-meds-panel">
-            <div class="panel-header">
-                <h2>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="panel-icon">
-                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
-                        <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
-                    </svg>
-                    Tüm İlaçlarım
-                </h2>
-            </div>
-            <div class="all-meds-grid" id="allMedsGrid">
-                <!-- Dynamically populated -->
-            </div>
-        </section>
     </div>
 
     <!-- Add/Edit Medication Modal -->
